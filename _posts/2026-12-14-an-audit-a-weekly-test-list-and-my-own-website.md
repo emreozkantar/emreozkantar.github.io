@@ -29,6 +29,7 @@ Today had two big parts: making my Canvas assistant better, and building this si
 - **Bad data:** I fed it broken items on purpose. One strange item no longer stops the whole email.
 - **Teacher's words:** instructions stay exactly as the teacher wrote them, and a low grade shows the regrade rule.
 - **Busy days:** on a heavy day the email names the one task that is cheapest to skip.
+- **Catching up:** missing work is sorted by the points I can still get back.
 - **End of term:** final grades and my term GPA show once, not every day.
 
 ## This website
