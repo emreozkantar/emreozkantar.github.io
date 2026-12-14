@@ -3,6 +3,8 @@
   items: [Python, Java, C, ARM Assembly]
 - group: CS courses at UTA
   terms:
+    - term: ""
+      items: ["CSE 1310 Introduction to Computers & Programming"]
     - term: Spring 2026
       items: ["CSE 1106 Intro to Computer Science & Engineering", "CSE 1320 Intermediate Programming", "CSE 2315 Discrete Structures"]
     - term: Fall 2026
