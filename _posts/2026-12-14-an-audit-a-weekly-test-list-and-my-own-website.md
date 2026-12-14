@@ -31,6 +31,8 @@ Today had two big parts: making my Canvas assistant better, and building this si
 - **Busy days:** on a heavy day the email names the one task that is cheapest to skip.
 - **Catching up:** missing work is sorted by the points I can still get back.
 - **End of term:** final grades and my term GPA show once, not every day.
+- **Late work:** each assignment shows its late rule, if Canvas still accepts it, and what a late upload would cost.
+- **Final check:** 151 tests pass, and hundreds of runs on random broken data were clean.
 
 ## This website
 
@@ -39,6 +41,8 @@ I built this site from zero: a dark UTA-colored home page, project blogs, smooth
 Then I gave people a reason to come back: a daily coding question, badges, search with `/`, and one post a day like this one.
 
 In the afternoon it went live on GitHub Pages. Now every change is one push.
+
+In the evening I made it easier for first-time visitors: the main terminal commands are buttons now, and the daily question folds into one line.
 
 ## What I learned
 
