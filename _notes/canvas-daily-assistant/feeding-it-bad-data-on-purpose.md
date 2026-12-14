@@ -22,7 +22,7 @@ I read the `--demo` email from top to bottom like a new user. The "<1 h" time la
 
 ## Tests this week
 
-The Monday test list now also includes a quiz that was only mentioned in class. The example screenshot was updated too.
+The Monday test list now also includes a quiz that was only announced in the course. The example screenshot was updated too.
 
 ## What I learned
 

@@ -27,6 +27,7 @@ Today had two big parts: making my Canvas assistant better, and building this si
 - **No surprises:** timed quiz rules show before I start, and work I need to redo comes back as a task.
 - **Canvas traps:** locked modules, one-try uploads and "post first" discussions now get a clear step.
 - **Bad data:** I fed it broken items on purpose. One strange item no longer stops the whole email.
+- **Teacher's words:** instructions stay exactly as the teacher wrote them, and a low grade shows the regrade rule.
 - **End of term:** final grades and my term GPA show once, not every day.
 
 ## This website
