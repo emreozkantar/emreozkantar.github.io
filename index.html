@@ -32,7 +32,7 @@ body_class: home
       <div class="tw-out" id="tw-out" aria-live="polite"></div>
       <form class="tw-in" id="tw-form" autocomplete="off">
         <label class="tw-ps" for="tw-input"><span class="u">emre</span>@<span class="h">uta</span>:~$</label>
-        <input id="tw-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="type help, or tap a command below" aria-label="Type a command">
+        <input id="tw-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="type a command, like help, then Enter" aria-label="Type a command">
       </form>
       <canvas class="tw-fx" id="tw-fx" aria-hidden="true"></canvas>
       <div class="tw-pad" id="tw-pad" hidden>
@@ -45,16 +45,22 @@ body_class: home
     </div>
   </div>
   <div class="tw-chips" id="tw-chips" aria-label="Try a command">
-    <button type="button" data-cmd="about">about</button>
-    <button type="button" data-cmd="projects">projects</button>
-    <button type="button" data-cmd="til">til</button>
-    <button type="button" data-cmd="snake">snake</button>
-    <button type="button" data-cmd="matrix">matrix</button>
-    <button type="button" data-cmd="fortune">fortune</button>
-    <button type="button" data-cmd="coffee">coffee</button>
-    <button type="button" data-cmd="mavs">mavs</button>
-    <button type="button" data-cmd="sudo hire emre" class="hot">sudo hire emre</button>
-    <button type="button" data-cmd="help">help</button>
+    <p class="tw-hint">New to terminals? Click or tap a button, or type a command and press <kbd>Enter</kbd>.</p>
+    <div class="tw-main">
+      <button type="button" data-cmd="help"><code>help</code><span>see every command</span></button>
+      <button type="button" data-cmd="about"><code>about</code><span>who I am</span></button>
+      <button type="button" data-cmd="projects"><code>projects</code><span>what I build</span></button>
+      <button type="button" data-cmd="snake"><code>snake</code><span>play a game</span></button>
+      <button type="button" data-cmd="daily"><code>daily</code><span>today's coding question</span></button>
+      <button type="button" data-cmd="sudo hire emre" class="hot"><code>sudo hire emre</code><span>get in touch</span></button>
+    </div>
+    <div class="tw-more"><span>more fun:</span>
+      <button type="button" data-cmd="matrix">matrix</button>
+      <button type="button" data-cmd="fortune">fortune</button>
+      <button type="button" data-cmd="coffee">coffee</button>
+      <button type="button" data-cmd="til">til</button>
+      <button type="button" data-cmd="mavs">mavs</button>
+    </div>
   </div>
 </section>
 

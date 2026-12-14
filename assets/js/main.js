@@ -717,7 +717,8 @@
       for (var i = 1; i <= cmd.length; i++) { p.innerHTML = '<span class="ps"><span class="u">emre</span>@<span class="h">uta</span>:~$</span> ' + cmd.slice(0, i) + '<span class="caret"></span>'; await wait(90); }
       p.innerHTML = '<span class="ps"><span class="u">emre</span>@<span class="h">uta</span>:~$</span> ' + cmd;
       await wait(200); C.about(); hist.push("whoami"); hpos = 1;
-      await wait(300); line('<span class="dim">New here? Type</span> ' + cmdLink("help") + ' <span class="dim">or tap a command below.</span>');
+      await wait(300); line('<span class="dim">New here? Type a command and press Enter, or tap one:</span>');
+      line(["help", "about", "projects", "snake", "sudo hire emre"].map(cmdLink).join("  "));
       var pending = null; try { pending = sessionStorage.getItem("emre-run"); sessionStorage.removeItem("emre-run"); } catch (e) {}
       if (pending && C[pending.split(" ")[0]]) { await wait(400); run(pending); }
     }
