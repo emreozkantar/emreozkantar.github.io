@@ -155,3 +155,43 @@
   options: ["None", "0", "Error", "1"]
   answer: 1
   why: "get() returns the default when the key is missing."
+- lang: Python
+  code: "print('ab' * 3)"
+  options: ["ab3", "ababab", "Error", "aabb"]
+  answer: 1
+  why: "Multiplying a string by a number repeats it."
+- lang: C
+  code: "printf(\"%d\", 7 / 2 * 2);"
+  options: ["7", "6", "8", "7.0"]
+  answer: 1
+  why: "7 / 2 is 3 in integer division, and 3 * 2 is 6."
+- lang: Python
+  code: "x = (1,)\nprint(type(x).__name__)"
+  options: ["int", "list", "tuple", "Error"]
+  answer: 2
+  why: "The comma makes it a tuple. (1) without the comma is just the number 1."
+- lang: Java
+  code: "int x = 'a' + 1;\nSystem.out.println(x);"
+  options: ["b", "a1", "98", "Error"]
+  answer: 2
+  why: "A char is a number. 'a' is 97, so x is 98."
+- lang: C
+  code: "char s[] = \"hi\";\nprintf(\"%zu\", sizeof(s));"
+  options: ["2", "3", "8", "4"]
+  answer: 1
+  why: "The array holds 'h', 'i' and the closing '\\0', so it is 3 bytes."
+- lang: Python
+  code: "print(list(zip([1, 2, 3], 'ab')))"
+  options: ["[(1, 'a'), (2, 'b')]", "[(1, 'a'), (2, 'b'), (3, None)]", "Error", "[1, 'a', 2, 'b']"]
+  answer: 0
+  why: "zip stops at the shorter input, so the 3 is left out."
+- lang: CS
+  code: "A web server can't find the page you asked for.\nWhich HTTP status code does it send?"
+  options: ["200", "301", "404", "500"]
+  answer: 2
+  why: "404 means Not Found. 200 is OK, 301 is a redirect, 500 is a server error."
+- lang: Python
+  code: "print(sorted('cab'))"
+  options: ["'abc'", "['a', 'b', 'c']", "['c', 'a', 'b']", "Error"]
+  answer: 1
+  why: "sorted always returns a list, even when you give it a string."

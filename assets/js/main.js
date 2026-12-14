@@ -236,7 +236,7 @@
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   var Byte = BYTES && BYTES.length ? {
     today: function () {
-      var n = dayNum(new Date()), i = n % BYTES.length, q = BYTES[i], r = rng(n * 31 + 7);
+      var n = dayNum(new Date()), i = ((n - 20801) % BYTES.length + BYTES.length) % BYTES.length, q = BYTES[i], r = rng(n * 31 + 7);
       var order = q.options.map(function (_, k) { return k; });
       for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(r() * (k + 1)), t = order[k]; order[k] = order[j]; order[j] = t; }
       return { day: ymd(new Date()), num: n - 20800, lang: q.lang, code: q.code, why: q.why,
