@@ -14,6 +14,12 @@
   summary: "A terminal budget tracker for students, built by a 3-person team for CSE 1325 (Object-Oriented Programming). I wrote the Budget class and the Category enum."
   tags: [Java, OOP, Teamwork]
   lesson: "Encapsulation is about trust. My Budget class keeps its limits private and only returns a copy, so nobody can break it from outside."
+- name: 1320T Live Chat
+  status: Done
+  show: true
+  summary: "A live chat app built by a team of two: a TypeScript server and web page, and a terminal client in C. I wrote the C client."
+  tags: [C, libcurl, Teamwork]
+  lesson: "A clear API makes teamwork easy: my C client only needs one endpoint from the server."
 - name: Okey
   status: Building
   show: true

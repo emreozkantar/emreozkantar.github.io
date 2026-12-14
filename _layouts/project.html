@@ -26,7 +26,7 @@ body_class: post project-page
   {%- assign notes = site.notes | where: "project", page.key | sort: "date" -%}
   {% if notes.size > 0 %}
   <section class="related buildlog">
-    <h2>Build log <span class="count">{{ notes.size }} notes</span></h2>
+    <h2>Build log <span class="count">{{ notes.size }} {% if notes.size == 1 %}note{% else %}notes{% endif %}</span></h2>
     <p class="hint">Every work session, step by step.</p>
     <ol class="timeline">
       {% for n in notes %}

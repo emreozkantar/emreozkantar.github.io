@@ -1,7 +1,7 @@
 ---
 title: "This website"
 subtitle: "My personal site and blog, built in one day and still growing"
-order: 3
+order: 4
 status: Live
 started: 2026-12-14
 role: "Solo project, built with Claude"

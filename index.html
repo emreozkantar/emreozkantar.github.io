@@ -100,7 +100,7 @@ body_class: home
       <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
       {%- assign pb = site.projects | where: "title", p.name | first -%}
       {%- if pb -%}{%- assign pnotes = site.notes | where: "project", pb.key -%}{%- endif -%}
-      {% if pb %}<a class="more" href="{{ pb.url | relative_url }}">Project blog{% if pnotes.size > 0 %} &middot; {{ pnotes.size }} build notes{% endif %} {% include icon.html name="arrow" %}</a>{% endif %}
+      {% if pb %}<a class="more" href="{{ pb.url | relative_url }}">Project blog{% if pnotes.size > 0 %} &middot; {{ pnotes.size }} build {% if pnotes.size == 1 %}note{% else %}notes{% endif %}{% endif %} {% include icon.html name="arrow" %}</a>{% endif %}
       {% if p.blog_tag and ppost.size > 0 %}
       <a class="more" href="{{ '/blog/' | relative_url }}#{{ p.blog_tag }}">{{ ppost.size }} daily {% if ppost.size == 1 %}post{% else %}posts{% endif %} {% include icon.html name="arrow" %}</a>
       {% endif %}
