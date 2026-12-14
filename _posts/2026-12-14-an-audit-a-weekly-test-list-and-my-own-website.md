@@ -9,6 +9,7 @@ learned:
   - "Reading your own code again finds bugs that new features hide."
   - "A warning is only useful if it comes early enough to change what I do."
   - "When something is too long, add a summary on top before you delete anything."
+  - "One bad item should never break the whole report."
   - "Removing something that doesn't work is also a good decision."
   - "A site people come back to needs something new every day, even something small."
 ---
@@ -24,6 +25,9 @@ Today had two big parts: making my Canvas assistant better, and building this si
 - **Too long:** the email got long, so I kept all of it and added an "At a glance" box on top.
 - **Bad days:** it now keeps going when Canvas shows a maintenance page, sends an error or asks me to slow down.
 - **No surprises:** timed quiz rules show before I start, and work I need to redo comes back as a task.
+- **Canvas traps:** locked modules, one-try uploads and "post first" discussions now get a clear step.
+- **Bad data:** I fed it broken items on purpose. One strange item no longer stops the whole email.
+- **End of term:** final grades and my term GPA show once, not every day.
 
 ## This website
 
