@@ -20,7 +20,7 @@ This round was about small words that matter.
 
 ## Fitting the situation
 
-- **Late but still open:** if I missed a deadline but Canvas still takes the work, the email now says it in a way that fits. It is not "missing" yet, it is "do it now".
+- **Late but still open:** if I missed a deadline but Canvas still takes the work, the email now uses words that fit that case.
 - **Low grade:** when a low grade comes in, the email shows the regrade rule from the syllabus, so I know if and how I can ask.
 
 ## Plain-text email
