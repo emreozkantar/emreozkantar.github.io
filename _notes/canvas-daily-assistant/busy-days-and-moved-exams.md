@@ -24,7 +24,7 @@ Some work opens later than it is posted. The calendar now puts the start day on 
 
 ## Odd numbers from Canvas
 
-Sometimes Canvas sends a number as text, or leaves it empty. I made the code ready for that. All tests and CI pass.
+Sometimes a number from Canvas comes in a different type than the code expects. Now the code handles that. All tests and CI pass.
 
 ## What I learned
 
