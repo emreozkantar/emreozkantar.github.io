@@ -1,7 +1,11 @@
 # Grouped skills. Edit freely.
 - group: Languages
   items: [Python, Java, C, ARM Assembly]
-- group: CS
-  items: [Data Structures, Algorithms, Graphs, Object-Oriented Design, Computer Organization]
+- group: CS courses at UTA
+  terms:
+    - term: Spring 2026
+      items: ["CSE 1106 Intro to Computer Science & Engineering", "CSE 1320 Intermediate Programming", "CSE 2315 Discrete Structures"]
+    - term: Fall 2026
+      items: ["CSE 1325 Object-Oriented Programming", "CSE 2312 Computer Organization & Assembly Language", "CSE 3318 Algorithms & Data Structures"]
 - group: Tools
   items: [Git, GitHub, GitHub Actions, REST APIs, Unit Testing, iCalendar (.ics)]

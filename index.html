@@ -115,7 +115,9 @@ body_class: home
     {% for g in site.data.skills %}
     <div class="skill-group">
       <h3>{{ g.group }}</h3>
-      <ul class="tags big">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      {% if g.terms %}{% for t in g.terms %}<p class="term">{{ t.term }}</p>
+      <ul class="tags big courses">{% for i in t.items %}{% assign code = i | split: " " %}<li><b>{{ code[0] }} {{ code[1] }}</b> {{ i | remove_first: code[0] | remove_first: code[1] | strip | escape }}</li>{% endfor %}</ul>{% endfor %}
+      {% else %}<ul class="tags big">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
     </div>
     {% endfor %}
   </div>
@@ -151,7 +153,7 @@ body_class: home
   "gpa": {{ site.gpa | jsonify }},
   "socials": [{% for s in site.data.socials %}{% if s.url != "" %}{"name": {{ s.name | jsonify }}, "url": {{ s.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}],
   "projects": [{% for p in site.data.projects %}{% if p.show %}{%- assign pb = site.projects | where: "title", p.name | first -%}{"name": {{ p.name | jsonify }}, "status": {{ p.status | jsonify }}, "tags": {{ p.tags | jsonify }}, "summary": {{ p.summary | jsonify }}, "url": {% if pb %}{{ pb.url | relative_url | jsonify }}{% else %}null{% endif %}},{% endif %}{% endfor %} null],
-  "skills": [{% for g in site.data.skills %}{"group": {{ g.group | jsonify }}, "items": {{ g.items | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "skills": [{% for g in site.data.skills %}{"group": {{ g.group | jsonify }}, "items": {% if g.terms %}[{% for t in g.terms %}{% for i in t.items %}{{ i | split: " " | slice: 0, 2 | join: " " | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% unless forloop.last %},{% endunless %}{% endfor %}]{% else %}{{ g.items | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}],
   "bytes": {{ site.data.bytes | jsonify }},
   "posts": [{% for p in posts %}{"title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": {{ p.date | date: "%b %-d, %Y" | jsonify }}, "learned": {{ p.learned | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
 }

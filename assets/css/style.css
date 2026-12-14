@@ -545,3 +545,8 @@ body.modal-open { overflow: hidden; }
 .lost { display: inline-block; text-align: left; margin: 0 auto 1rem; padding: .8rem 1rem; border-radius: 10px; background: rgba(0,10,22,.55); border: 1px solid var(--line); font: .85rem/1.6 var(--mono); color: #ff8a7a; white-space: pre-wrap; max-width: 100%; }
 .lost-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 @media (max-width: 400px) { .nav { padding: .8rem .9rem; } .nav nav { gap: .55rem; font-size: .84rem; } .nav-btn { padding: .25rem .42rem; gap: .25rem; } }
+
+/* CS courses by term */
+.skill-group .term { margin: .9rem 0 .4rem; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skill-group .term:first-of-type { margin-top: .2rem; }
+.tags.courses li b { color: var(--orange); font-weight: 600; margin-right: .35em; }
