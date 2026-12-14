@@ -86,10 +86,14 @@ body_class: home
   </div>
 </section>
 
-<section id="byte" class="section">
-  <h2>Daily byte</h2>
-  <p class="hint">One small coding question a day. Guess first, then see why. Come back tomorrow for a new one.</p>
-  <div class="byte" id="byte-box"><noscript>Turn on JavaScript to play.</noscript></div>
+<section id="byte" class="section byte-section" aria-label="Daily byte">
+  <details class="byte-fold" id="byte-fold">
+    <summary><span class="bf-icon" aria-hidden="true">🧠</span><b>Daily byte</b><span class="bf-sub">one coding question a day</span><span class="bf-state" id="byte-sum-state"></span><span class="bf-chev" aria-hidden="true"></span></summary>
+    <div class="bf-body">
+      <p class="hint">Guess first, then see why. Come back tomorrow for a new one.</p>
+      <div class="byte" id="byte-box"><noscript>Turn on JavaScript to play.</noscript></div>
+    </div>
+  </details>
 </section>
 
 <section id="projects" class="section">

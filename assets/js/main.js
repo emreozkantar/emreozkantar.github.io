@@ -283,6 +283,8 @@
         '<p class="byte-next">Next byte in <span id="byte-clock">--:--:--</span></p></div>';
     }
     byteBox.innerHTML = html;
+    var sum = document.getElementById("byte-sum-state");
+    if (sum) { sum.className = "bf-state " + (done ? (s.ok ? "ok" : "") : "new"); sum.textContent = done ? (s.ok ? "solved ✓" : "answered") + (s.streak > 1 ? " · 🔥 " + s.streak : "") : "new today · " + q.lang; }
     if (done) tickClock();
   }
   function tickClock() {
@@ -294,6 +296,10 @@
     el.textContent = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(function (n) { return String(n).padStart(2, "0"); }).join(":");
     clockT = setTimeout(tickClock, 1000);
   }
+  var byteFold = document.getElementById("byte-fold");
+  function openByteFromHash() { if (byteFold && location.hash === "#byte") byteFold.open = true; }
+  openByteFromHash(); window.addEventListener("hashchange", openByteFromHash);
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href$="#byte"]'); if (a && byteFold) byteFold.open = true; });
   if (byteBox && Byte) {
     renderByte();
     byteBox.addEventListener("click", function (e) {
@@ -366,7 +372,7 @@
     var x = shown[i]; if (!x) return;
     if (x.go) return x.go();
     closeModal(sModal);
-    if (x.url.indexOf("/#") === 0 && path === "/") { var el = document.getElementById(x.url.slice(2)); if (el) { el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; } }
+    if (x.url.indexOf("/#") === 0 && path === "/") { var el = document.getElementById(x.url.slice(2)); if (el) { if (el.id === "byte" && byteFold) byteFold.open = true; el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); return; } }
     location.href = x.url;
   }
   function openSearch() {
