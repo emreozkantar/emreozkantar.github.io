@@ -3,6 +3,8 @@ title: "1320T Live Chat"
 subtitle: "A small live chat app, with a terminal client I wrote in C"
 order: 3
 status: Done
+started: 2026-04-05
+finished: 2026-04-26
 role: "Team of 2. My part: the C terminal client"
 stack: [C, libcurl, HTTP, JSON]
 key: 1320t-live-chat

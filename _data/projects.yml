@@ -17,6 +17,7 @@
 - name: 1320T Live Chat
   status: Done
   show: true
+  year: 2026
   summary: "A live chat app built by a team of two: a TypeScript server and web page, and a terminal client in C. I wrote the C client."
   tags: [C, libcurl, Teamwork]
   lesson: "A clear API makes teamwork easy: my C client only needs one endpoint from the server."

@@ -9,7 +9,7 @@ learned:
   - "A hand-written parser works for the data you expect, not for every case."
 ---
 
-Today I added 1320T Live Chat to my site, so I read my part, `chat.c`, from top to bottom again.
+Today I added 1320T Live Chat to my site, so I read my part, `chat.c`, from top to bottom again. We built the project in April 2026, from the 5th to the 26th.
 
 ## What still holds up
 
