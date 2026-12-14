@@ -707,6 +707,7 @@
       var fs = 14, cols = Math.ceil(w / fs), drops = [], chars = "アカサタナハマヤラワ0123456789EMRE<>/{}MAVS";
       var pal = green ? ["#d6ff5d", "#5dff9b", "#c8ffd9"] : ["#F58025", "#7BAFD4", "#d6e8f6"], fade = green ? "rgba(3,18,11,.18)" : "rgba(2,16,30,.18)";
       for (var i = 0; i < cols; i++) drops[i] = Math.random() * -20;
+      var msg = neoLine(canvas.parentNode || body, canvas.id === "matrix-overlay");
       var t0 = performance.now(), stop = false, quit = function () { stop = true; };
       addEventListener("keydown", quit); addEventListener("pointerdown", quit);
       return new Promise(function (done) {
@@ -721,12 +722,23 @@
           }
           if (!stop && now - t0 < ms) requestAnimationFrame(f);
           else {
-            removeEventListener("keydown", quit); removeEventListener("pointerdown", quit);
+            removeEventListener("keydown", quit); removeEventListener("pointerdown", quit); msg.close();
             setTimeout(function () { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 400);
             done();
           }
         })(t0);
       });
+    }
+    // "Wake up, Neo..." typed out in the middle of the rain, then faded away
+    function neoLine(host, fixed) {
+      var el = document.createElement("div"), text = "Wake up, Neo...", i = 0, timer = null;
+      el.className = "neo-msg" + (fixed ? " fixed" : ""); el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<span class="neo-box"><span class="neo-t"></span><span class="neo-c"></span></span>';
+      (fixed ? document.body : host).appendChild(el);
+      var t = el.querySelector(".neo-t") || el.children[0];
+      requestAnimationFrame(function () { el.classList.add("on"); });
+      setTimeout(function () { timer = setInterval(function () { i++; if (t) t.textContent = text.slice(0, i); if (i >= text.length) clearInterval(timer); }, 85); }, 350);
+      return { close: function () { clearInterval(timer); el.classList.remove("on"); setTimeout(function () { try { el.remove(); } catch (e) {} }, 500); } };
     }
     function matrixOverlay() {
       if (document.getElementById("matrix-overlay")) return;
@@ -734,7 +746,7 @@
       cv.id = "matrix-overlay"; cv.setAttribute("aria-hidden", "true");
       document.body.appendChild(cv);
       requestAnimationFrame(function () { cv.classList.add("on"); });
-      matrixRain(cv, innerWidth, innerHeight, 2600).then(function () {
+      matrixRain(cv, innerWidth, innerHeight, 3200).then(function () {
         cv.classList.remove("on"); setTimeout(function () { cv.remove(); }, 450);
       });
     }

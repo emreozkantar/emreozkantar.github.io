@@ -700,3 +700,11 @@ html[data-theme="retro"] .chip.accent:hover { background: #187f43; }
 /* Matrix rain over the whole page, when the green theme is picked from the top */
 #matrix-overlay { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
 #matrix-overlay.on { opacity: .85; }
+
+/* "Wake up, Neo..." over the matrix rain */
+.neo-msg { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .45s ease; font: 600 clamp(1rem, 3.2vw, 1.5rem) var(--mono); letter-spacing: .04em; color: #eafff1; text-shadow: 0 0 10px rgba(93, 255, 155, .75), 0 0 2px #000; }
+.neo-msg.fixed { position: fixed; z-index: 51; }
+.neo-msg.on { opacity: 1; }
+.neo-box { background: rgba(0, 0, 0, .5); padding: .35rem .7rem; border-radius: 8px; white-space: nowrap; }
+.neo-c { display: inline-block; width: .55em; height: 1.1em; margin-left: .1em; background: #5dff9b; vertical-align: -.15em; animation: neo-blink .8s steps(1) infinite; }
+@keyframes neo-blink { 50% { opacity: 0; } }
