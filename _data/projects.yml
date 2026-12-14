@@ -21,9 +21,10 @@
   summary: "A live chat app built by a team of two: a TypeScript server and web page, and a terminal client in C. I wrote the C client."
   tags: [C, libcurl, Teamwork]
   lesson: "A clear API makes teamwork easy: my C client only needs one endpoint from the server."
+# Okey: hidden for now at Emre's wish (2026-12-14). Set show: true to bring it back.
 - name: Okey
   status: Building
-  show: true
+  show: false
   year: 2026
   summary: "The Turkish tile game Okey, played in the terminal, with multiplayer over sockets."
   tags: [Java, Sockets, Games]
