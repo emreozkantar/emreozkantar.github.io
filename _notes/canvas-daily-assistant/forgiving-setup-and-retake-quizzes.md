@@ -12,7 +12,7 @@ learned:
 
 ## Setup that forgives small mistakes
 
-When you copy a token or a calendar link, it is easy to paste a little extra: quotes around it, the word `Bearer` in front of a token, or a `webcal://` link instead of `https://`. The assistant now cleans these up by itself.
+When you copy a token or a calendar link, it is easy to paste a little extra: quotes around it, the word `Bearer` in front of a token,, or a `webcal:` calendar link. The assistant now cleans these up by itself.
 
 ## Done is not turned in
 
@@ -23,7 +23,7 @@ In the Canvas To-Do list I can mark something as done. But if it is a graded ass
 - **Quizzes I can retake** appear in the email and in the calendar.
 - Graded work with no due date is listed by name in the Grades part.
 - On long days, the "Start next" steps stay complete instead of getting cut.
-- The example screenshots in the README were updated to the latest version.
+- The example screenshots were updated to the latest version.
 
 ## What I learned
 
