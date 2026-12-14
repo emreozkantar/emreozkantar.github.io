@@ -74,7 +74,7 @@ The home page asks one small coding question a day from `_data/bytes.yml`. Add m
 - Try `daily`, `answer A` and `badges` in the terminal.
 - Press `/` (or Ctrl K) on any page to search posts, notes and projects.
 - There are 14 badges to unlock. Click the trophy at the top to see them. Progress stays in the visitor's own browser.
-- Click the horseshoe at the bottom of any page. Go Mavs!
+- Click the horseshoe at the bottom of any page. Mav Up!
 
 ## Run it on your computer (optional)
 

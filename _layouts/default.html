@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#001b33">
-  <script>(function(){var t=null,ok=["blue","orange","retro","light"];try{t=localStorage.getItem("emre-theme")}catch(e){}if(t==="dark")t="blue";if(ok.indexOf(t)<0)t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"blue";document.documentElement.setAttribute("data-theme",t);var c={light:"#f4f7fb",retro:"#03120b"}[t];if(c)document.querySelector('meta[name="theme-color"]').setAttribute("content",c)})();</script>
+  <script>(function(){var t=null,ok=["blue","orange","retro","light"];try{t=localStorage.getItem("emre-theme")}catch(e){}if(t==="dark")t="blue";if(ok.indexOf(t)<0)t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"blue";document.documentElement.setAttribute("data-theme",t);var c={light:"#f4f7fb",retro:"#03120b",orange:"#1a0c03"}[t];if(c)document.querySelector('meta[name="theme-color"]').setAttribute("content",c)})();</script>
   {% seo %}
   {% feed_meta %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">

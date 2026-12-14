@@ -19,7 +19,7 @@
 
   /* ---------- Themes: one set for the whole site (nav button and the terminal's theme command) ---------- */
   var THEMES = ["blue", "orange", "retro", "light"], THEME_NAMES = { blue: "blue", orange: "orange", retro: "retro", light: "day" };
-  var THEME_META = { blue: "#001b33", orange: "#001b33", retro: "#03120b", light: "#f4f7fb" };
+  var THEME_META = { blue: "#001b33", orange: "#1a0c03", retro: "#03120b", light: "#f4f7fb" };
   var Theme = {
     list: THEMES, names: THEME_NAMES,
     get: function () { var t = document.documentElement.getAttribute("data-theme"); return THEMES.indexOf(t) >= 0 ? t : "blue"; },
@@ -72,7 +72,7 @@
       "Python, Java, C and a bit of ARM assembly.",
       "Try the terminal below. It has games.",
       "Press / to search the whole site.",
-      "Go Mavs! ⭐"
+      "Mav Up! ⭐"
     ];
     var li = 0, ci = lines[0].length, deleting = true;
     (function tick() {
@@ -90,7 +90,7 @@
     })();
   }
 
-  /* ---------- Confetti ("Go Mavs!") ---------- */
+  /* ---------- Confetti ("Mav Up!") ---------- */
   function goMavs() {
     if (!reduceMotion) {
       var colors = ["#0064B1", "#F58025", "#7BAFD4", "#ffffff"];
@@ -107,7 +107,7 @@
     }
     var t = document.createElement("div");
     t.className = "toast";
-    t.textContent = "GO MAVS! 🧡💙";
+    t.textContent = "MAV UP! 🧡💙";
     document.body.appendChild(t);
     setTimeout(t.remove.bind(t), 2200);
   }
@@ -176,7 +176,7 @@
     if (!store("emre-badges")) return;
     note('<span class="nt-icon">' + b[1] + '</span><span><small>Badge unlocked</small>' + esc(b[2]) + "</span>");
     if (countEl) { countEl.parentNode.classList.remove("bump"); void countEl.offsetWidth; countEl.parentNode.classList.add("bump"); }
-    if (badgeCount() === BADGES.length) setTimeout(function () { note('<span class="nt-icon">🏆</span><span><small>You did it</small>Every badge. Go Mavs!</span>', 4200); goMavs(); }, 900);
+    if (badgeCount() === BADGES.length) setTimeout(function () { note('<span class="nt-icon">🏆</span><span><small>You did it</small>Every badge. Mav Up!</span>', 4200); goMavs(); }, 900);
   }
   showCount();
 
@@ -385,7 +385,7 @@
       var m = document.querySelector('a[href^="mailto:"]'); if (!m || !navigator.clipboard) return;
       navigator.clipboard.writeText(m.getAttribute("href").slice(7)).then(function () { closeModal(sModal); note('<span class="nt-icon">✉️</span><span><small>Copied</small>Email address</span>'); });
     } },
-    { k: "action", title: "Go Mavs!", desc: "School spirit", go: function () { closeModal(sModal); goMavs(); } }
+    { k: "action", title: "Mav Up!", desc: "School spirit", go: function () { closeModal(sModal); goMavs(); } }
   ];
   var KIND = { post: "Daily post", note: "Build note", project: "Project", page: "Page", action: "Do" };
   function fmt(d) { return d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""; }
@@ -485,7 +485,7 @@
 
     var files = {
       "about.txt": function () { return C.about(); },
-      "secret.txt": function () { line("You found it. Go Mavs!", "hl"); goMavs(); award("secret"); },
+      "secret.txt": function () { line("You found it. Mav Up!", "hl"); goMavs(); award("secret"); },
       "todo.txt": function () { line("1. Finish finals"); line("2. Ship my website"); line("3. Sleep (optional)", "dim"); }
     };
     var fortunes = [
@@ -558,11 +558,11 @@
       clear: function () { out.innerHTML = ""; },
       fortune: function () { line(esc(fortunes[Math.floor(Math.random() * fortunes.length)]), "hl"); },
       mavs: function () {
-        line("  ____  ___    __  ___  _____   _____", "art");
-        line(" / ___|/ _ \\  |  \\/  | / _ \\ \\ / / __|", "art");
-        line("| |  _| | | | | |\\/| |/ /_\\ \\ V /\\__ \\", "art");
-        line("| |_| | |_| | | |  | |  _  |\\ /  __) |", "art");
-        line(" \\____|\\___/  |_|  |_|_| |_| \\/  |___/", "art");
+        line(" __  __     _    __     __    _   _  ____", "art");
+        line("|  \\/  |   / \\   \\ \\   / /   | | | ||  _ \\", "art");
+        line("| |\\/| |  / _ \\   \\ \\ / /    | | | || |_) |", "art");
+        line("| |  | | / ___ \\   \\ V /     | |_| ||  __/", "art");
+        line("|_|  |_|/_/   \\_\\   \\_/       \\___/ |_|", "art");
         goMavs();
       },
       coffee: async function () {
@@ -593,31 +593,16 @@
       theme: function (arg) {
         var want = null;
         if ((arg || "").trim()) { want = Theme.parse(arg); if (!want) return line("Themes: " + Theme.list.map(function (k) { return cmdLink("theme " + Theme.names[k]); }).join("  ") + '. Just ' + cmdLink("theme") + " goes to the next one.", "err"); }
+        if (want && want === Theme.get()) return line("Already on " + Theme.names[want] + ". Try " + Theme.list.filter(function (k) { return k !== want; }).map(function (k) { return cmdLink("theme " + Theme.names[k]); }).join("  "), "dim");
         var t = Theme.set(want, "terminal", tw);
         line("Theme: " + Theme.names[t] + ' <span class="dim">(the whole site changed too)</span>', "ok");
       },
       matrix: async function () {
         if (reduceMotion || !fx.getContext) return line("The Matrix is resting (reduced motion is on).", "dim");
-        var ctx = fx.getContext("2d"), r = body.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-        fx.width = r.width * dpr; fx.height = r.height * dpr; fx.classList.add("on");
-        ctx.scale(dpr, dpr);
-        var fs = 14, cols = Math.ceil(r.width / fs), drops = [], chars = "アカサタナハマヤラワ0123456789EMRE<>/{}MAVS";
-        for (var i = 0; i < cols; i++) drops[i] = Math.random() * -20;
-        var t0 = performance.now();
-        await new Promise(function (done) {
-          (function f(now) {
-            ctx.fillStyle = "rgba(2,16,30,.18)"; ctx.fillRect(0, 0, r.width, r.height);
-            ctx.font = fs + "px monospace";
-            for (var i = 0; i < cols; i++) {
-              ctx.fillStyle = Math.random() < 0.06 ? "#F58025" : (Math.random() < 0.5 ? "#7BAFD4" : "#d6e8f6");
-              ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fs, drops[i] * fs);
-              if (drops[i] * fs > r.height && Math.random() > 0.95) drops[i] = 0;
-              drops[i] += 0.5;
-            }
-            if (now - t0 < 3200) requestAnimationFrame(f); else done();
-          })(t0);
-        });
-        fx.classList.remove("on"); setTimeout(function () { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, fx.width, fx.height); }, 400);
+        var r = body.getBoundingClientRect();
+        fx.classList.add("on");
+        await matrixRain(fx, r.width, r.height, 3200);
+        fx.classList.remove("on");
         line("Wake up, Neo... you are on Emre's website.", "ok"); award("matrix");
       },
       snake: function () { startSnake(); award("snake"); }
@@ -704,6 +689,55 @@
     document.getElementById("tw-chips").addEventListener("click", clickCmd);
     body.addEventListener("click", function (e) { if (!e.target.closest("a, button, input") && window.getSelection().toString() === "" && matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); });
     document.addEventListener("emre-theme", function (e) { if (started && e.detail && e.detail.from === "nav") line('<span class="dim">Theme: ' + esc(Theme.names[e.detail.theme] || e.detail.theme) + " (from the button up top)</span>"); });
+    // Switching into the green (retro) theme starts the matrix by itself, once per switch (never on page load).
+    document.addEventListener("emre-theme", function (e) {
+      if (!e.detail || e.detail.theme !== "retro" || reduceMotion || game) return;
+      setTimeout(function () {
+        if (game) return;
+        var r = tw.getBoundingClientRect(), seen = r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25;
+        if (seen) { (function go() { if (busy) return setTimeout(go, 120); run("matrix"); })(); }
+        else matrixOverlay();
+      }, 650);
+    });
+
+    /* --- matrix rain: in the terminal, or over the whole page --- */
+    function matrixRain(canvas, w, h, ms) {
+      var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), green = Theme.get() === "retro";
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var fs = 14, cols = Math.ceil(w / fs), drops = [], chars = "アカサタナハマヤラワ0123456789EMRE<>/{}MAVS";
+      var pal = green ? ["#d6ff5d", "#5dff9b", "#c8ffd9"] : ["#F58025", "#7BAFD4", "#d6e8f6"], fade = green ? "rgba(3,18,11,.18)" : "rgba(2,16,30,.18)";
+      for (var i = 0; i < cols; i++) drops[i] = Math.random() * -20;
+      var t0 = performance.now(), stop = false, quit = function () { stop = true; };
+      addEventListener("keydown", quit); addEventListener("pointerdown", quit);
+      return new Promise(function (done) {
+        (function f(now) {
+          ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+          ctx.font = fs + "px monospace";
+          for (var i = 0; i < cols; i++) {
+            ctx.fillStyle = Math.random() < 0.06 ? pal[0] : (Math.random() < 0.5 ? pal[1] : pal[2]);
+            ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fs, drops[i] * fs);
+            if (drops[i] * fs > h && Math.random() > 0.95) drops[i] = 0;
+            drops[i] += 0.5;
+          }
+          if (!stop && now - t0 < ms) requestAnimationFrame(f);
+          else {
+            removeEventListener("keydown", quit); removeEventListener("pointerdown", quit);
+            setTimeout(function () { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 400);
+            done();
+          }
+        })(t0);
+      });
+    }
+    function matrixOverlay() {
+      if (document.getElementById("matrix-overlay")) return;
+      var cv = document.createElement("canvas");
+      cv.id = "matrix-overlay"; cv.setAttribute("aria-hidden", "true");
+      document.body.appendChild(cv);
+      requestAnimationFrame(function () { cv.classList.add("on"); });
+      matrixRain(cv, innerWidth, innerHeight, 2600).then(function () {
+        cv.classList.remove("on"); setTimeout(function () { cv.remove(); }, 450);
+      });
+    }
 
     /* --- snake --- */
     var GW = 22, GH = 12;

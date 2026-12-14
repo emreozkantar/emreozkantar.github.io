@@ -661,15 +661,22 @@ html[data-theme="light"] .tw-pad button { background: #fff; }
 html[data-theme="light"] .tw-main button, html[data-theme="light"] .tw-more button { background: rgba(0, 100, 177, .05); border-color: var(--line); }
 html[data-theme="light"] .tw-main button.hot { border-color: rgba(184, 79, 8, .35); }
 
-/* ---------- Orange theme: UTA orange leads ---------- */
-html[data-theme="orange"] { --blue-light: #f58025; --orange: #7bafd4; --line: rgba(245, 128, 37, .2); --panel: rgba(245, 128, 37, .05); --panel-2: rgba(245, 128, 37, .09); }
+/* ---------- Orange theme: warm, UTA orange leads ---------- */
+html[data-theme="orange"] {
+  --bg: #1a0c03; --bg-2: #3a1c07; --text: #fff1e6; --muted: #d9b99f; --blue: #b94d06; --blue-light: #ff9a4d; --orange: #7bafd4;
+  --line: rgba(255, 154, 77, .2); --panel: rgba(255, 154, 77, .06); --panel-2: rgba(255, 154, 77, .1); }
 html[data-theme="orange"] body {
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(245, 128, 37, .18), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(0, 56, 101, .9), transparent 60%),
+    radial-gradient(1200px 600px at 85% -10%, rgba(245, 128, 37, .32), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(58, 28, 7, .9), transparent 60%),
     var(--bg);
   background-attachment: fixed; }
-html[data-theme="orange"] .tw { --acc: #f58025; --acc2: #7bafd4; --glow: rgba(245, 128, 37, .2); }
+html[data-theme="orange"] .bg-grid { background-image: linear-gradient(rgba(255, 154, 77, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 154, 77, .05) 1px, transparent 1px); }
+html[data-theme="orange"] .nav { background: linear-gradient(rgba(26, 12, 3, .92), rgba(26, 12, 3, .7)); }
+html[data-theme="orange"] .about p, html[data-theme="orange"] .card p, html[data-theme="orange"] .lead, html[data-theme="orange"] .prose { color: #f3dccb; }
+html[data-theme="orange"] .modal-box, html[data-theme="orange"] .note-toast { background: #2a1306; }
+html[data-theme="orange"] .chip.accent:hover { background: #d35d0c; }
+html[data-theme="orange"] .tw { --acc: #ff9a4d; --acc2: #7bafd4; --glow: rgba(245, 128, 37, .22); background: linear-gradient(180deg, rgba(40, 18, 5, .9), rgba(24, 10, 2, .95)); }
 
 /* ---------- Retro theme: green screen ---------- */
 html[data-theme="retro"] {
@@ -689,3 +696,7 @@ html[data-theme="retro"] .toast, html[data-theme="retro"] .day-n { color: #03120
 html[data-theme="retro"] .tw { --acc: #5dff9b; --acc2: #d6ff5d; --glow: rgba(93, 255, 155, .18); background: linear-gradient(180deg, rgba(4, 20, 12, .93), rgba(2, 12, 8, .96)); }
 html[data-theme="retro"] .tw-body { text-shadow: 0 0 6px rgba(93, 255, 155, .35); }
 html[data-theme="retro"] .chip.accent:hover { background: #187f43; }
+
+/* Matrix rain over the whole page, when the green theme is picked from the top */
+#matrix-overlay { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+#matrix-overlay.on { opacity: .85; }
