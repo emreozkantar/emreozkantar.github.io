@@ -17,6 +17,45 @@
     });
   }
 
+  /* ---------- Light / dark theme (one system for the nav button and the terminal) ---------- */
+  var Theme = {
+    get: function () { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; },
+    set: function (t, from, el) {
+      var root = document.documentElement, cur = Theme.get();
+      if (t !== "light" && t !== "dark") t = cur === "light" ? "dark" : "light";
+      try { localStorage.setItem("emre-theme", t); } catch (e) {}
+      if (t === cur) return t;
+      if (el && el.getBoundingClientRect) {
+        var r = el.getBoundingClientRect();
+        root.style.setProperty("--tx", Math.round(r.left + r.width / 2) + "px");
+        root.style.setProperty("--ty", Math.round(r.top + r.height / 2) + "px");
+      }
+      var apply = function () {
+        root.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#f4f7fb" : "#001b33");
+        var b = document.getElementById("theme-toggle"); if (b) b.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+      };
+      if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
+      else { root.classList.add("theme-fade"); apply(); setTimeout(function () { root.classList.remove("theme-fade"); }, 600); }
+      try { document.dispatchEvent(new CustomEvent("emre-theme", { detail: { theme: t, from: from || "" } })); } catch (e) {}
+      return t;
+    }
+  };
+  (function () {
+    var b = document.getElementById("theme-toggle");
+    if (b) {
+      b.setAttribute("aria-label", Theme.get() === "light" ? "Switch to dark mode" : "Switch to light mode");
+      b.addEventListener("click", function () { Theme.set(null, "nav", b); });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: light)"), follow = function (e) {
+        var saved = null; try { saved = localStorage.getItem("emre-theme"); } catch (x) {}
+        if (!saved) { document.documentElement.setAttribute("data-theme", e.matches ? "light" : "dark"); }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+    }
+  })();
+
   /* ---------- Typed line in the hero ---------- */
   var typed = document.getElementById("typed");
   if (typed && !reduceMotion) {
@@ -420,7 +459,6 @@
     var D = {}; try { D = JSON.parse(document.getElementById("site-data").textContent); } catch (e) {}
     var projects = (D.projects || []).filter(Boolean), posts = D.posts || [], socials = D.socials || [];
     var hist = [], hpos = 0, busy = false, game = null;
-    var THEMES = ["blue", "orange", "retro"], theme = 0;
 
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function scroll() { out.scrollTop = out.scrollHeight; }
@@ -459,7 +497,7 @@
       help: function () {
         line("Things you can try:", "hl");
         [["about", "who I am"], ["projects", "what I build"], ["skills", "what I use"], ["til", "what I learned last"], ["blog", "latest posts"], ["gpa", "my GPA"], ["contact", "how to reach me"],
-         ["daily", "today's coding question"], ["snake", "play a game"], ["matrix", "follow the white rabbit"], ["fortune", "a random dev thought"], ["coffee", "refuel"], ["theme", "change colors"], ["badges", "what you unlocked"], ["me", "your stats here"], ["mavs", "school spirit"], ["sudo hire emre", "you know you want to"], ["clear", "clean the screen"]]
+         ["daily", "today's coding question"], ["snake", "play a game"], ["matrix", "follow the white rabbit"], ["fortune", "a random dev thought"], ["coffee", "refuel"], ["theme", "light or dark mode"], ["badges", "what you unlocked"], ["me", "your stats here"], ["mavs", "school spirit"], ["sudo hire emre", "you know you want to"], ["clear", "clean the screen"]]
           .forEach(function (r) { line(cmdLink(r[0]) + ' <span class="dim">' + esc(r[1]) + "</span>"); });
         line('<span class="dim">Tip: Tab completes, arrow keys bring back old commands. Try ls too.</span>');
       },
@@ -546,8 +584,10 @@
         tw.classList.add("bye"); await wait(900); tw.classList.remove("bye"); line("I tried to leave, but I missed you. Welcome back.", "dim");
       },
       theme: function (arg) {
-        var t = THEMES.indexOf(arg); theme = t >= 0 ? t : (theme + 1) % THEMES.length;
-        tw.setAttribute("data-theme", THEMES[theme]); line("Theme: " + THEMES[theme], "ok");
+        arg = (arg || "").trim().toLowerCase();
+        if (arg && arg !== "light" && arg !== "dark") return line("Try " + cmdLink("theme light") + " or " + cmdLink("theme dark") + ". Just " + cmdLink("theme") + " switches.", "err");
+        var t = Theme.set(arg || null, "terminal", tw);
+        line("Theme: " + t + ' <span class="dim">(the whole site changed too)</span>', "ok");
       },
       matrix: async function () {
         if (reduceMotion || !fx.getContext) return line("The Matrix is resting (reduced motion is on).", "dim");
@@ -656,7 +696,7 @@
     out.addEventListener("click", clickCmd);
     document.getElementById("tw-chips").addEventListener("click", clickCmd);
     body.addEventListener("click", function (e) { if (!e.target.closest("a, button, input") && window.getSelection().toString() === "" && matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); });
-    var tb = document.getElementById("tw-theme"); if (tb) tb.addEventListener("click", function () { C.theme(); });
+    document.addEventListener("emre-theme", function (e) { if (started && e.detail && e.detail.from === "nav") line('<span class="dim">Theme: ' + esc(e.detail.theme) + " (from the button up top)</span>"); });
 
     /* --- snake --- */
     var GW = 22, GH = 12;
@@ -802,7 +842,7 @@
     var raw = stText.textContent.trim().split(/\s+/);
     stText.setAttribute("aria-label", stText.textContent.trim());
     stText.innerHTML = raw.map(function (w) {
-      var hl = /^(engineer|real|beyond|learn)/i.test(w) ? " hl" : "";
+      var hl = /^(engineer|real|beyond|learn|internships|research)/i.test(w) ? " hl" : "";
       return "<span class='w" + hl + "' aria-hidden='true'>" + esc(w) + "</span>";
     }).join(" ");
     words = Array.prototype.slice.call(stText.querySelectorAll(".w"));
