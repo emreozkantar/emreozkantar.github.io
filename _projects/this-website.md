@@ -28,6 +28,8 @@ In software, people want to see what you build. I wanted one place for my projec
 
 It is a static site made with Jekyll, so it can run for free on GitHub Pages. A daily post is one Markdown file. Projects, links and the daily questions live in small data files, so I can update them without touching the design.
 
+The site is live at [emre3240421.github.io](https://emre3240421.github.io), and the code is public on [GitHub](https://github.com/emre3240421/emre3240421.github.io). Every change goes out with a push.
+
 ## What changed along the way
 
 The build log below has the full story. The short version: I tried a big horse in the background many times and removed it. The playful part of the home page went from a terminal to cards, then particles, and back to a better terminal. Then I added things that give people a reason to come back.
