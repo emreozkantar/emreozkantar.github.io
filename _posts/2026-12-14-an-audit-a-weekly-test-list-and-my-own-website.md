@@ -35,6 +35,8 @@ I built this site from zero: a dark UTA-colored home page, project blogs, smooth
 
 Then I gave people a reason to come back: a daily coding question, badges, search with `/`, and one post a day like this one.
 
+In the afternoon it went live on GitHub Pages. Now every change is one push.
+
 ## What I learned
 
 More is not always better. Every new part of the email and the site had to answer one question: does it help the person reading it?
