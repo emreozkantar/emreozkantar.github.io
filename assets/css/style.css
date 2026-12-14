@@ -583,3 +583,6 @@ body.modal-open { overflow: hidden; }
 .skill-group .term { margin: .9rem 0 .4rem; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .skill-group .term:first-of-type { margin-top: .2rem; }
 .tags.courses li b { color: var(--orange); font-weight: 600; margin-right: .35em; }
+
+.tags.courses li .course-proj { margin-left: .35rem; font: 600 .7rem var(--mono); color: var(--blue-light); text-decoration: none; border-bottom: 1px dotted currentColor; }
+.tags.courses li .course-proj:hover { color: var(--orange); }

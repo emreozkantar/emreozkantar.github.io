@@ -18,7 +18,7 @@
   status: Done
   show: true
   year: 2026
-  summary: "A live chat app built by a team of two: a TypeScript server and web page, and a terminal client in C. I wrote the C client."
+  summary: "My CSE 1320 final project (Spring 2026): a live chat app built by a team of two, with a TypeScript server and web page and a terminal client in C. I wrote the C client."
   tags: [C, libcurl, Teamwork]
   lesson: "A clear API makes teamwork easy: my C client only needs one endpoint from the server."
 # Okey: hidden for now at Emre's wish (2026-12-14). Set show: true to bring it back.

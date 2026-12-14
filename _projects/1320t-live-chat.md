@@ -6,6 +6,7 @@ status: Done
 started: 2026-04-05
 finished: 2026-04-26
 role: "Team of 2. My part: the C terminal client"
+course: "CSE 1320, Intermediate Programming (final project, Spring 2026)"
 stack: [C, libcurl, HTTP, JSON]
 key: 1320t-live-chat
 summary: "A live chat app built by a team of two: a TypeScript server and web page, and a terminal client in C. I wrote the C client, which polls the server, reads the JSON by hand and keeps a log of the chat."
@@ -13,7 +14,7 @@ summary: "A live chat app built by a team of two: a TypeScript server and web pa
 
 ## The project
 
-1320T Live Chat is a small chat app that we built as a team of two. People type messages on a web page, and everyone sees them a moment later.
+1320T Live Chat was our final project for CSE 1320 (Intermediate Programming) in Spring 2026. It is a small chat app that we built as a team of two. People type messages on a web page, and everyone sees them a moment later.
 
 It has three parts:
 

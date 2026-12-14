@@ -2,6 +2,8 @@
 - group: Languages
   items: [Python, Java, C, ARM Assembly]
 - group: CS courses at UTA
+  # Course code -> a project page I built in that course.
+  projects: {"CSE 1320": "/projects/1320t-live-chat/", "CSE 1325": "/projects/spendsmart/"}
   terms:
     - term: Fall 2025
       items: ["CSE 1310 Introduction to Computers & Programming"]
