@@ -12,7 +12,7 @@ learned:
 
 ## Setup that forgives small mistakes
 
-When you copy a token or a calendar link, it is easy to paste a little extra: quotes around it, the word `Bearer` in front of a token,, or a `webcal:` calendar link. The assistant now cleans these up by itself.
+When you copy a token or a calendar link, it is easy to paste a little extra: quotes around it, the word `Bearer` in front of a token, or a calendar link that starts with `webcal:`. The assistant now cleans these up by itself.
 
 ## Done is not turned in
 
