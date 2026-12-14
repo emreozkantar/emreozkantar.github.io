@@ -17,12 +17,21 @@
     });
   }
 
-  /* ---------- Light / dark theme (one system for the nav button and the terminal) ---------- */
+  /* ---------- Themes: one set for the whole site (nav button and the terminal's theme command) ---------- */
+  var THEMES = ["blue", "orange", "retro", "light"], THEME_NAMES = { blue: "blue", orange: "orange", retro: "retro", light: "day" };
+  var THEME_META = { blue: "#001b33", orange: "#001b33", retro: "#03120b", light: "#f4f7fb" };
   var Theme = {
-    get: function () { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; },
+    list: THEMES, names: THEME_NAMES,
+    get: function () { var t = document.documentElement.getAttribute("data-theme"); return THEMES.indexOf(t) >= 0 ? t : "blue"; },
+    parse: function (w) { w = (w || "").trim().toLowerCase(); if (w === "day" || w === "light") return "light"; if (w === "dark" || w === "night") return "blue"; return THEMES.indexOf(w) >= 0 ? w : null; },
+    label: function () {
+      var t = Theme.get(), b = document.getElementById("theme-toggle"), n = document.getElementById("theme-name");
+      if (n) n.textContent = THEME_NAMES[t];
+      if (b) b.setAttribute("aria-label", "Theme: " + THEME_NAMES[t] + ". Change theme");
+    },
     set: function (t, from, el) {
       var root = document.documentElement, cur = Theme.get();
-      if (t !== "light" && t !== "dark") t = cur === "light" ? "dark" : "light";
+      if (THEMES.indexOf(t) < 0) t = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       try { localStorage.setItem("emre-theme", t); } catch (e) {}
       if (t === cur) return t;
       if (el && el.getBoundingClientRect) {
@@ -32,8 +41,8 @@
       }
       var apply = function () {
         root.setAttribute("data-theme", t);
-        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t === "light" ? "#f4f7fb" : "#001b33");
-        var b = document.getElementById("theme-toggle"); if (b) b.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+        var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", THEME_META[t]);
+        Theme.label();
       };
       if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
       else { root.classList.add("theme-fade"); apply(); setTimeout(function () { root.classList.remove("theme-fade"); }, 600); }
@@ -42,15 +51,13 @@
     }
   };
   (function () {
+    Theme.label();
     var b = document.getElementById("theme-toggle");
-    if (b) {
-      b.setAttribute("aria-label", Theme.get() === "light" ? "Switch to dark mode" : "Switch to light mode");
-      b.addEventListener("click", function () { Theme.set(null, "nav", b); });
-    }
+    if (b) b.addEventListener("click", function () { Theme.set(null, "nav", b); });
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: light)"), follow = function (e) {
         var saved = null; try { saved = localStorage.getItem("emre-theme"); } catch (x) {}
-        if (!saved) { document.documentElement.setAttribute("data-theme", e.matches ? "light" : "dark"); }
+        if (!saved) { document.documentElement.setAttribute("data-theme", e.matches ? "light" : "blue"); Theme.label(); }
       };
       if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
     }
@@ -497,7 +504,7 @@
       help: function () {
         line("Things you can try:", "hl");
         [["about", "who I am"], ["projects", "what I build"], ["skills", "what I use"], ["til", "what I learned last"], ["blog", "latest posts"], ["gpa", "my GPA"], ["contact", "how to reach me"],
-         ["daily", "today's coding question"], ["snake", "play a game"], ["matrix", "follow the white rabbit"], ["fortune", "a random dev thought"], ["coffee", "refuel"], ["theme", "light or dark mode"], ["badges", "what you unlocked"], ["me", "your stats here"], ["mavs", "school spirit"], ["sudo hire emre", "you know you want to"], ["clear", "clean the screen"]]
+         ["daily", "today's coding question"], ["snake", "play a game"], ["matrix", "follow the white rabbit"], ["fortune", "a random dev thought"], ["coffee", "refuel"], ["theme", "blue, orange, retro or day"], ["badges", "what you unlocked"], ["me", "your stats here"], ["mavs", "school spirit"], ["sudo hire emre", "you know you want to"], ["clear", "clean the screen"]]
           .forEach(function (r) { line(cmdLink(r[0]) + ' <span class="dim">' + esc(r[1]) + "</span>"); });
         line('<span class="dim">Tip: Tab completes, arrow keys bring back old commands. Try ls too.</span>');
       },
@@ -584,10 +591,10 @@
         tw.classList.add("bye"); await wait(900); tw.classList.remove("bye"); line("I tried to leave, but I missed you. Welcome back.", "dim");
       },
       theme: function (arg) {
-        arg = (arg || "").trim().toLowerCase();
-        if (arg && arg !== "light" && arg !== "dark") return line("Try " + cmdLink("theme light") + " or " + cmdLink("theme dark") + ". Just " + cmdLink("theme") + " switches.", "err");
-        var t = Theme.set(arg || null, "terminal", tw);
-        line("Theme: " + t + ' <span class="dim">(the whole site changed too)</span>', "ok");
+        var want = null;
+        if ((arg || "").trim()) { want = Theme.parse(arg); if (!want) return line("Themes: " + Theme.list.map(function (k) { return cmdLink("theme " + Theme.names[k]); }).join("  ") + '. Just ' + cmdLink("theme") + " goes to the next one.", "err"); }
+        var t = Theme.set(want, "terminal", tw);
+        line("Theme: " + Theme.names[t] + ' <span class="dim">(the whole site changed too)</span>', "ok");
       },
       matrix: async function () {
         if (reduceMotion || !fx.getContext) return line("The Matrix is resting (reduced motion is on).", "dim");
@@ -696,7 +703,7 @@
     out.addEventListener("click", clickCmd);
     document.getElementById("tw-chips").addEventListener("click", clickCmd);
     body.addEventListener("click", function (e) { if (!e.target.closest("a, button, input") && window.getSelection().toString() === "" && matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); });
-    document.addEventListener("emre-theme", function (e) { if (started && e.detail && e.detail.from === "nav") line('<span class="dim">Theme: ' + esc(e.detail.theme) + " (from the button up top)</span>"); });
+    document.addEventListener("emre-theme", function (e) { if (started && e.detail && e.detail.from === "nav") line('<span class="dim">Theme: ' + esc(Theme.names[e.detail.theme] || e.detail.theme) + " (from the button up top)</span>"); });
 
     /* --- snake --- */
     var GW = 22, GH = 12;

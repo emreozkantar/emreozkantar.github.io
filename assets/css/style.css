@@ -586,11 +586,11 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- Theme button ---------- */
 .theme-btn { padding: .28rem .45rem; }
-.theme-btn svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s var(--ease-out); }
-.theme-btn:hover svg { transform: rotate(25deg); }
-.theme-btn .i-sun { display: none; }
-html[data-theme="light"] .theme-btn .i-sun { display: block; }
-html[data-theme="light"] .theme-btn .i-moon { display: none; }
+.theme-btn { gap: .38rem; }
+.theme-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; background: conic-gradient(var(--blue-light) 0 50%, var(--orange) 0); box-shadow: 0 0 0 1px var(--line); transition: transform .5s var(--ease-out); }
+.theme-btn:hover .theme-dot { transform: rotate(180deg) scale(1.1); }
+.theme-name { font: 600 .72rem var(--mono); letter-spacing: .02em; min-width: 2.6em; text-align: left; }
+@media (max-width: 400px) { .theme-name { display: none; } }
 @media (max-width: 400px) { .nav nav { gap: .45rem; } }
 
 /* Theme switch effect: a circle grows from the button (or the terminal) that was used */
@@ -660,3 +660,32 @@ html[data-theme="light"] .tw-out .code { color: #0b4f86; }
 html[data-theme="light"] .tw-pad button { background: #fff; }
 html[data-theme="light"] .tw-main button, html[data-theme="light"] .tw-more button { background: rgba(0, 100, 177, .05); border-color: var(--line); }
 html[data-theme="light"] .tw-main button.hot { border-color: rgba(184, 79, 8, .35); }
+
+/* ---------- Orange theme: UTA orange leads ---------- */
+html[data-theme="orange"] { --blue-light: #f58025; --orange: #7bafd4; --line: rgba(245, 128, 37, .2); --panel: rgba(245, 128, 37, .05); --panel-2: rgba(245, 128, 37, .09); }
+html[data-theme="orange"] body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(245, 128, 37, .18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(0, 56, 101, .9), transparent 60%),
+    var(--bg);
+  background-attachment: fixed; }
+html[data-theme="orange"] .tw { --acc: #f58025; --acc2: #7bafd4; --glow: rgba(245, 128, 37, .2); }
+
+/* ---------- Retro theme: green screen ---------- */
+html[data-theme="retro"] {
+  --bg: #03120b; --bg-2: #062a17; --text: #e3fbe9; --muted: #9cc7aa; --blue: #136b38; --blue-light: #5dff9b; --orange: #d6ff5d;
+  --line: rgba(93, 255, 155, .18); --panel: rgba(93, 255, 155, .05); --panel-2: rgba(93, 255, 155, .09); }
+html[data-theme="retro"] body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(31, 138, 76, .28), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(6, 42, 23, .9), transparent 60%),
+    var(--bg);
+  background-attachment: fixed; }
+html[data-theme="retro"] .bg-grid { background-image: linear-gradient(rgba(93, 255, 155, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(93, 255, 155, .05) 1px, transparent 1px); }
+html[data-theme="retro"] .nav { background: linear-gradient(rgba(3, 18, 11, .92), rgba(3, 18, 11, .7)); }
+html[data-theme="retro"] .about p, html[data-theme="retro"] .card p, html[data-theme="retro"] .lead, html[data-theme="retro"] .prose { color: #cdeed6; }
+html[data-theme="retro"] .modal-box, html[data-theme="retro"] .note-toast { background: #061c12; }
+html[data-theme="retro"] .toast, html[data-theme="retro"] .day-n { color: #03120b; }
+html[data-theme="retro"] .tw { --acc: #5dff9b; --acc2: #d6ff5d; --glow: rgba(93, 255, 155, .18); background: linear-gradient(180deg, rgba(4, 20, 12, .93), rgba(2, 12, 8, .96)); }
+html[data-theme="retro"] .tw-body { text-shadow: 0 0 6px rgba(93, 255, 155, .35); }
+html[data-theme="retro"] .chip.accent:hover { background: #187f43; }

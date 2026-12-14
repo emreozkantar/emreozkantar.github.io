@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#001b33">
-  <script>(function(){var t=null;try{t=localStorage.getItem("emre-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#f4f7fb")})();</script>
+  <script>(function(){var t=null,ok=["blue","orange","retro","light"];try{t=localStorage.getItem("emre-theme")}catch(e){}if(t==="dark")t="blue";if(ok.indexOf(t)<0)t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"blue";document.documentElement.setAttribute("data-theme",t);var c={light:"#f4f7fb",retro:"#03120b"}[t];if(c)document.querySelector('meta[name="theme-color"]').setAttribute("content",c)})();</script>
   {% seo %}
   {% feed_meta %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -24,7 +24,7 @@
       <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>Projects</a>
       <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>Blog</a>
       <button class="nav-btn" id="open-search" type="button" aria-label="Search the site" title="Search (Ctrl K or /)">{% include icon.html name="search" %}<kbd class="kbd-hint">/</kbd></button>
-      <button class="nav-btn theme-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Light or dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></button>
+      <button class="nav-btn theme-btn" id="theme-toggle" type="button" aria-label="Change theme" title="Change theme: blue, orange, retro, day"><i class="theme-dot" aria-hidden="true"></i><span class="theme-name" id="theme-name"></span></button>
       <button class="nav-btn" id="open-badges" type="button" aria-label="My badges" title="Badges">{% include icon.html name="trophy" %}<b id="badge-count">0</b></button>
     </nav>
   </header>
