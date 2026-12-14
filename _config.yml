@@ -1,0 +1,57 @@
+# Site settings. Change these and push; GitHub Pages rebuilds the site.
+title: Emre Koksal Ozkantar
+tagline: Software Engineering at UTA
+name: Emre Koksal Ozkantar
+school: The University of Texas at Arlington
+school_short: UTA
+major: Software Engineering
+class_year: Sophomore
+college: Honors College
+gpa: "3.55"
+intro: "Software Engineering sophomore in the Honors College at UTA. I build small tools that make student life easier, and I write down what I learn every day."
+description: "Software Engineering sophomore in the Honors College at UTA. Projects, skills and a daily 'what I learned today' blog."
+url: "https://emre3240421.github.io"
+baseurl: ""
+timezone: America/Chicago
+
+logo: /assets/apple-touch-icon.png
+lang: en
+
+
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /blog/:year/:month/:day/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  notes:
+    output: true
+    permalink: /projects/:path/
+
+defaults:
+  # Picture shown when a page is shared (LinkedIn, iMessage, etc.)
+  - scope: { path: "" }
+    values: { image: /assets/og-image.png }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: notes }
+    values: { layout: note }
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: blog/feed.xml
+  collections:
+    notes:
+      path: projects/feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

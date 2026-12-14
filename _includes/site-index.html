@@ -1,0 +1,17 @@
+{%- comment -%} A small list of every page, for search, "what's new" and badges. {%- endcomment -%}
+<script id="site-index" type="application/json">
+[
+{%- for p in site.posts -%}
+{"k":"post","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"date":{{ p.date | date_to_xmlschema | jsonify }},"desc":{{ p.summary | default: "" | jsonify }}},
+{%- endfor -%}
+{%- for n in site.notes -%}{%- assign pr = site.projects | where_exp: "x", "x.key == n.project" | first -%}
+{"k":"note","title":{{ n.title | jsonify }},"url":{{ n.url | relative_url | jsonify }},"date":{{ n.date | date_to_xmlschema | jsonify }},"desc":{{ pr.title | default: "" | jsonify }}},
+{%- endfor -%}
+{%- for p in site.projects -%}
+{"k":"project","title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"desc":{{ p.summary | default: "" | jsonify }}},
+{%- endfor -%}
+{"k":"page","title":"Home","url":{{ '/' | relative_url | jsonify }},"desc":"About, terminal, daily byte"},
+{"k":"page","title":"All daily posts","url":{{ '/blog/' | relative_url | jsonify }},"desc":"One short post a day"},
+{"k":"page","title":"All projects","url":{{ '/projects/' | relative_url | jsonify }},"desc":"Project blogs and build logs"}
+]
+</script>

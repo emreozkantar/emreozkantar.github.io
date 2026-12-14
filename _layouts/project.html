@@ -1,0 +1,52 @@
+---
+layout: default
+body_class: post project-page
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="article">
+  <a class="back" href="{{ '/projects/' | relative_url }}">&larr; All project blogs</a>
+  <header>
+    <p class="meta">
+      <span class="badge badge-{{ page.status | downcase }}">{{ page.status }}</span>
+      &middot; {{ minutes }} min read
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    <dl class="facts">
+      {% if page.started %}<div><dt>When</dt><dd>{{ page.started | date: "%b %-d" }}{% if page.finished %} &ndash; {{ page.finished | date: "%b %-d, %Y" }}{% else %}, {{ page.started | date: "%Y" }} &ndash; now{% endif %}</dd></div>{% endif %}
+      {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      {% if page.course %}<div><dt>Course</dt><dd>{{ page.course }}</dd></div>{% endif %}
+    </dl>
+    {% if page.stack.size > 0 %}<ul class="tags">{% for t in page.stack %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  {%- assign notes = site.notes | where: "project", page.key | sort: "date" -%}
+  {% if notes.size > 0 %}
+  <section class="related buildlog">
+    <h2>Build log <span class="count">{{ notes.size }} notes</span></h2>
+    <p class="hint">Every work session, step by step.</p>
+    <ol class="timeline">
+      {% for n in notes %}
+      <li>
+        <a href="{{ n.url | relative_url }}">
+          <time datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: "%b %-d" }}</time>
+          <span class="t">{{ n.title }}</span>
+          {% if n.summary %}<span class="s">{{ n.summary }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% if page.til_tag %}
+  {%- assign tposts = site.posts | where_exp: "x", "x.tags contains page.til_tag" -%}
+  {% if tposts.size > 0 %}
+  <section class="related">
+    <h2>In my daily blog</h2>
+    <ul class="post-list">{% for post in tposts reversed %}{% include post-item.html post=post %}{% endfor %}</ul>
+  </section>
+  {% endif %}{% endif %}
+</article>

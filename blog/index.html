@@ -1,0 +1,36 @@
+---
+layout: default
+title: Blog
+description: "What I learned today: one short post a day."
+body_class: blog
+---
+{%- assign tags = site.tags | sort -%}
+<section class="page-head">
+  <p class="eyebrow">Blog</p>
+  <h1>What I learned today</h1>
+  <p class="lead">One short post a day: what I built and what I learned. The step-by-step notes live in each <a href="{{ '/projects/' | relative_url }}">project blog</a>.</p>
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter posts">
+    <button class="chip active" data-tag="all" type="button">All <span>{{ site.posts.size }}</span></button>
+    {% for t in tags %}<button class="chip" data-tag="{{ t[0] }}" id="{{ t[0] }}" type="button">{{ t[0] | replace: "-", " " }} <span>{{ t[1].size }}</span></button>{% endfor %}
+  </div>
+</section>
+
+{% assign months = site.posts | group_by_exp: "p", "p.date | date: '%B %Y'" %}
+{% for m in months %}
+  <section class="day">
+    <h2 class="day-head"><span class="day-n">{{ m.name }}</span> {{ m.items.size }} {% if m.items.size == 1 %}day{% else %}days{% endif %}</h2>
+    <ul class="post-list daily">
+      {% for post in m.items %}
+      <li class="post-item" data-tags="{{ post.tags | join: ' ' }}">
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+          <span class="t">{{ post.title }}</span>
+          {% if post.summary %}<span class="s">{{ post.summary }}</span>{% endif %}
+          <span class="ptags">{% for t in post.tags %}{%- assign pj = site.data.projects | where: "blog_tag", t | first -%}{% if pj %}<em>{{ pj.name }}</em>{% endif %}{% endfor %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+<p class="hint center"><a href="{{ '/blog/feed.xml' | relative_url }}">{% include icon.html name="rss" %} Follow with RSS</a></p>

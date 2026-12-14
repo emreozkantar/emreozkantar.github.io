@@ -1,0 +1,30 @@
+# Projects shown on the home page. Set show: false to hide one.
+- name: Canvas Daily Assistant
+  status: Active
+  show: true
+  year: 2026
+  summary: "Reads my UTA Canvas every morning and emails me what to do today: what is due, how much each task changes my grade, a short to-do list for each one, and a calendar I can subscribe to in Apple and Google Calendar."
+  tags: [Python, Canvas API, GitHub Actions, iCalendar]
+  blog_tag: canvas-assistant
+- name: SpendSmart
+  blog_tag: spendsmart
+  status: Done
+  show: true
+  year: 2026
+  summary: "A terminal budget tracker for students, built by a 3-person team for CSE 1325 (Object-Oriented Programming). I wrote the Budget class and the Category enum."
+  tags: [Java, OOP, Teamwork]
+  lesson: "Encapsulation is about trust. My Budget class keeps its limits private and only returns a copy, so nobody can break it from outside."
+- name: Okey
+  status: Building
+  show: true
+  year: 2026
+  summary: "The Turkish tile game Okey, played in the terminal, with multiplayer over sockets."
+  tags: [Java, Sockets, Games]
+# This website. Hidden from the home page project cards; it has its own project blog.
+- name: This website
+  blog_tag: website
+  status: Live
+  show: false
+  year: 2026
+  summary: "My personal website and blog, built with Jekyll."
+  tags: [Jekyll, JavaScript, CSS]

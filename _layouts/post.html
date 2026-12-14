@@ -1,0 +1,33 @@
+---
+layout: default
+body_class: post
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+<article class="article">
+  <a class="back" href="{{ '/blog/' | relative_url }}">&larr; All posts</a>
+  <header>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      &middot; {{ minutes }} min read
+      {% if page.round %}&middot; Round {{ page.round }}{% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+    {% if page.tags.size > 0 %}<ul class="tags">{% for t in page.tags %}<li><a href="{{ '/blog/' | relative_url }}#{{ t }}">{{ t | replace: "-", " " }}</a></li>{% endfor %}</ul>{% endif %}
+  </header>
+  {% if page.learned.size > 0 %}
+  <aside class="learned-box">
+    <h2>Today I learned</h2>
+    <ul>{% for l in page.learned %}<li>{{ l }}</li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <nav class="pager">
+    {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>Previous</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Next</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

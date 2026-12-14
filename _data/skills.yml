@@ -1,0 +1,7 @@
+# Grouped skills. Edit freely.
+- group: Languages
+  items: [Python, Java, C, ARM Assembly]
+- group: CS
+  items: [Data Structures, Algorithms, Graphs, Object-Oriented Design, Computer Organization]
+- group: Tools
+  items: [Git, GitHub, GitHub Actions, REST APIs, Unit Testing, iCalendar (.ics)]

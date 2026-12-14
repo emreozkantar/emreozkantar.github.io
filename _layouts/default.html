@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001b33">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+  <div class="bg-grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="nav" id="nav">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+      {% include prompt-mark.html class="brand-mark" %}<span>{{ site.name | split: " " | first }}</span>
+    </a>
+    <nav>
+      <a href="{{ '/#about' | relative_url }}">About</a>
+      <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>Projects</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog' %}class="active"{% endif %}>Blog</a>
+      <button class="nav-btn" id="open-search" type="button" aria-label="Search the site" title="Search (Ctrl K or /)">{% include icon.html name="search" %}<kbd class="kbd-hint">/</kbd></button>
+      <button class="nav-btn" id="open-badges" type="button" aria-label="My badges" title="Badges">{% include icon.html name="trophy" %}<b id="badge-count">0</b></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <button class="mavs" id="mavs" type="button" title="Click me">{% include horseshoe.html %}</button>
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.name }} &middot; {{ site.major }} at {{ site.school_short }}</p>
+    <p class="links">
+      {% for s in site.data.socials %}{% if s.url != "" %}<a href="{{ s.url }}" rel="me noopener" target="_blank" aria-label="{{ s.name }}">{% include icon.html name=s.icon %}</a>{% endif %}{% endfor %}
+      <a href="{{ '/blog/feed.xml' | relative_url }}" aria-label="RSS feed">{% include icon.html name="rss" %}</a>
+    </p>
+    <p class="fine"><kbd>/</kbd> to search &middot; there are hidden things in the terminal.</p>
+    <p class="fine">Personal site, not an official UTA website. Built with Jekyll on GitHub Pages.</p>
+  </footer>
+  <div class="modal" id="search-modal" hidden>
+    <div class="modal-box search-box" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-row">{% include icon.html name="search" %}<input id="search-input" type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" placeholder="Search posts, notes, projects, or type a command" autocomplete="off" spellcheck="false" aria-controls="search-results"><kbd>Esc</kbd></div>
+      <ul class="search-results" id="search-results" role="listbox"></ul>
+      <p class="search-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</p>
+    </div>
+  </div>
+  <div class="modal" id="badge-modal" hidden>
+    <div class="modal-box badge-box" role="dialog" aria-modal="true" aria-labelledby="badge-title">
+      <header><h2 id="badge-title">Badges</h2><button type="button" class="modal-x" data-close aria-label="Close">✕</button></header>
+      <p class="hint" id="badge-sub">Explore the site to unlock them. They stay in this browser only.</p>
+      <ul class="badges" id="badge-list"></ul>
+    </div>
+  </div>
+  {% include site-index.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

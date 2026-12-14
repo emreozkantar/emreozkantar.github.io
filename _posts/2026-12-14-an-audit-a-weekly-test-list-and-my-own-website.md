@@ -1,0 +1,38 @@
+---
+layout: post
+title: "An audit, a weekly test list, and my own website"
+date: 2026-12-14 08:00:00 -0600
+no_time: true
+tags: [canvas-assistant, website]
+summary: "I reviewed my Canvas assistant like a stranger and fixed real bugs, made it stronger for bad days, and built this website with a daily coding question."
+learned:
+  - "Reading your own code again finds bugs that new features hide."
+  - "A warning is only useful if it comes early enough to change what I do."
+  - "When something is too long, add a summary on top before you delete anything."
+  - "Removing something that doesn't work is also a good decision."
+  - "A site people come back to needs something new every day, even something small."
+---
+
+Today had two big parts: making my Canvas assistant better, and building this site.
+
+## Canvas assistant
+
+- **Audit:** I went through the whole project like a reviewer. It found real bugs, like paper exams showing as "missing".
+- **Early warnings:** big exams one week before, and a warning on busy days.
+- **Tests this week:** every Monday the email starts with the week's exams and quizzes.
+- **More from Canvas:** unread messages, new comments on my work, peer reviews and a daily pace.
+- **Too long:** the email got long, so I kept all of it and added an "At a glance" box on top.
+- **Bad days:** it now keeps going when Canvas shows a maintenance page, sends an error or asks me to slow down.
+- **No surprises:** timed quiz rules show before I start, and work I need to redo comes back as a task.
+
+## This website
+
+I built this site from zero: a dark UTA-colored home page, project blogs, smooth transitions and a terminal with games. A big horse in the background never looked right, so I removed it.
+
+Then I gave people a reason to come back: a daily coding question, badges, search with `/`, and one post a day like this one.
+
+## What I learned
+
+More is not always better. Every new part of the email and the site had to answer one question: does it help the person reading it?
+
+Step by step: [Canvas build log](/projects/canvas-daily-assistant/) and [website build log](/projects/this-website/).

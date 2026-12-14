@@ -1,0 +1,158 @@
+---
+layout: default
+body_class: home
+---
+{%- assign posts = site.posts -%}
+{%- assign work = site.posts | concat: site.notes -%}
+{%- capture day_csv -%}{%- for p in work -%}{{ p.date | date: "%Y-%m-%d" }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign days = day_csv | split: "," | uniq -%}
+
+<section class="hero" id="hero">
+  <p class="eyebrow">Hi, I'm</p>
+  <h1>{{ site.name }} {% include flag-tr.html %}</h1>
+  <p class="role">{{ site.major }} <span class="dot">&middot;</span> {{ site.school }}</p>
+  <ul class="pills"><li>{{ site.class_year }}</li><li>{{ site.college }}</li>{% if site.gpa %}<li>GPA {{ site.gpa }}</li>{% endif %}</ul>
+  <p class="typed" aria-live="polite"><span class="prompt">&gt;</span> <span id="typed">I build real projects, not just homework.</span><span class="caret" aria-hidden="true"></span></p>
+  <div class="socials">
+    {% for s in site.data.socials %}{% if s.url != "" %}
+    <a class="chip" href="{{ s.url }}" rel="me noopener" {% unless s.icon == "mail" %}target="_blank"{% endunless %}>{% include icon.html name=s.icon %}<span>{{ s.name }}</span></a>
+    {% endif %}{% endfor %}
+    <a class="chip accent" href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow" %}<span>Read my blog</span></a>
+  </div>
+</section>
+
+<section class="term-wrap" id="play" aria-label="Terminal">
+  <div class="tw" id="tw">
+    <div class="tw-bar">
+      <span class="tw-dot r"></span><span class="tw-dot y"></span><span class="tw-dot g"></span>
+      <b class="tw-title">emre@uta: ~</b>
+      <button class="tw-theme" id="tw-theme" type="button" title="Change colors" aria-label="Change terminal colors"><i></i></button>
+    </div>
+    <div class="tw-body" id="tw-body">
+      <div class="tw-out" id="tw-out" aria-live="polite"></div>
+      <form class="tw-in" id="tw-form" autocomplete="off">
+        <label class="tw-ps" for="tw-input"><span class="u">emre</span>@<span class="h">uta</span>:~$</label>
+        <input id="tw-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="type help, or tap a command below" aria-label="Type a command">
+      </form>
+      <canvas class="tw-fx" id="tw-fx" aria-hidden="true"></canvas>
+      <div class="tw-pad" id="tw-pad" hidden>
+        <button type="button" data-k="ArrowUp" aria-label="Up">▲</button>
+        <button type="button" data-k="ArrowLeft" aria-label="Left">◀</button>
+        <button type="button" data-k="ArrowDown" aria-label="Down">▼</button>
+        <button type="button" data-k="ArrowRight" aria-label="Right">▶</button>
+        <button type="button" data-k="q" class="q">quit</button>
+      </div>
+    </div>
+  </div>
+  <div class="tw-chips" id="tw-chips" aria-label="Try a command">
+    <button type="button" data-cmd="about">about</button>
+    <button type="button" data-cmd="projects">projects</button>
+    <button type="button" data-cmd="til">til</button>
+    <button type="button" data-cmd="snake">snake</button>
+    <button type="button" data-cmd="matrix">matrix</button>
+    <button type="button" data-cmd="fortune">fortune</button>
+    <button type="button" data-cmd="coffee">coffee</button>
+    <button type="button" data-cmd="mavs">mavs</button>
+    <button type="button" data-cmd="sudo hire emre" class="hot">sudo hire emre</button>
+    <button type="button" data-cmd="help">help</button>
+  </div>
+</section>
+
+<section class="statement" id="statement" aria-label="What I do">
+  <div class="statement-sticky">
+    <p class="statement-text" id="statement-text">Software engineer in the making. I build real projects, chase ideas beyond code, and share what I learn along the way.</p>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About</h2>
+  <div class="about">
+    <p>I'm a {{ site.major }} {{ site.class_year | downcase }} in the {{ site.college }} at {{ site.school }}. I like building small, useful things that fix my own problems first, like an assistant that reads Canvas and tells me what to do each morning.</p>
+    <p>This semester I'm working with Java and object-oriented design, ARM assembly, and algorithms. I write one short <a href="{{ '/blog/' | relative_url }}">"what I learned today"</a> post a day, and longer step-by-step notes in each <a href="{{ '/projects/' | relative_url }}">project blog</a>, so this site grows with me.</p>
+  </div>
+  <div class="now">
+    <h3>Now</h3>
+    <ul>
+      <li><span class="pulse"></span>Building and polishing my Canvas Daily Assistant</li>
+      <li><span class="pulse"></span>Finishing fall finals</li>
+      <li><span class="pulse"></span>Writing one "what I learned today" post a day</li>
+    </ul>
+  </div>
+</section>
+
+<section id="byte" class="section">
+  <h2>Daily byte</h2>
+  <p class="hint">One small coding question a day. Guess first, then see why. Come back tomorrow for a new one.</p>
+  <div class="byte" id="byte-box"><noscript>Turn on JavaScript to play.</noscript></div>
+</section>
+
+<section id="projects" class="section">
+  <h2>Projects</h2>
+  <div class="cards">
+    {% for p in site.data.projects %}{% if p.show %}
+    {%- assign ppost = posts | where_exp: "x", "x.tags contains p.blog_tag" -%}
+    <article class="card">
+      <header>
+        <h3>{{ p.name }}</h3>
+        <span class="badge badge-{{ p.status | downcase }}">{{ p.status }}</span>
+      </header>
+      <p>{{ p.summary }}</p>
+      <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      {%- assign pb = site.projects | where: "title", p.name | first -%}
+      {%- if pb -%}{%- assign pnotes = site.notes | where: "project", pb.key -%}{%- endif -%}
+      {% if pb %}<a class="more" href="{{ pb.url | relative_url }}">Project blog{% if pnotes.size > 0 %} &middot; {{ pnotes.size }} build notes{% endif %} {% include icon.html name="arrow" %}</a>{% endif %}
+      {% if p.blog_tag and ppost.size > 0 %}
+      <a class="more" href="{{ '/blog/' | relative_url }}#{{ p.blog_tag }}">{{ ppost.size }} daily {% if ppost.size == 1 %}post{% else %}posts{% endif %} {% include icon.html name="arrow" %}</a>
+      {% endif %}
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <h2>Skills</h2>
+  <div class="skills">
+    {% for g in site.data.skills %}
+    <div class="skill-group">
+      <h3>{{ g.group }}</h3>
+      <ul class="tags big">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="log" class="section">
+  <h2>Learning log</h2>
+  <div class="stats">
+    <div><strong>{{ posts.size }}</strong><span>daily posts</span></div>
+    <div><strong>{{ site.notes.size }}</strong><span>build notes</span></div>
+    <div><strong>{{ days.size }}</strong><span>days of learning</span></div>
+    <div><strong id="streak">0</strong><span>day streak</span></div>
+  </div>
+  <div class="heatmap" id="heatmap" data-days='[{% for d in days %}"{{ d }}"{% unless forloop.last %},{% endunless %}{% endfor %}]' data-counts='{ {% for d in days %}{% assign c = 0 %}{% for p in work %}{% assign pd = p.date | date: "%Y-%m-%d" %}{% if pd == d %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}"{{ d }}":{{ c }}{% unless forloop.last %},{% endunless %}{% endfor %} }'></div>
+  <p class="hint">Every square is a day. Brighter means more posts and build notes that day.</p>
+</section>
+
+<section id="latest" class="section">
+  <h2>What I learned lately</h2>
+  <ul class="post-list">
+    {% for post in posts limit:3 %}{% include post-item.html post=post %}{% endfor %}
+  </ul>
+  <a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+</section>
+
+<script id="site-data" type="application/json">
+{
+  "name": {{ site.name | jsonify }},
+  "major": {{ site.major | jsonify }},
+  "school": {{ site.school | jsonify }},
+  "year": {{ site.class_year | jsonify }},
+  "college": {{ site.college | jsonify }},
+  "gpa": {{ site.gpa | jsonify }},
+  "socials": [{% for s in site.data.socials %}{% if s.url != "" %}{"name": {{ s.name | jsonify }}, "url": {{ s.url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}],
+  "projects": [{% for p in site.data.projects %}{% if p.show %}{%- assign pb = site.projects | where: "title", p.name | first -%}{"name": {{ p.name | jsonify }}, "status": {{ p.status | jsonify }}, "tags": {{ p.tags | jsonify }}, "summary": {{ p.summary | jsonify }}, "url": {% if pb %}{{ pb.url | relative_url | jsonify }}{% else %}null{% endif %}},{% endif %}{% endfor %} null],
+  "skills": [{% for g in site.data.skills %}{"group": {{ g.group | jsonify }}, "items": {{ g.items | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "bytes": {{ site.data.bytes | jsonify }},
+  "posts": [{% for p in posts %}{"title": {{ p.title | jsonify }}, "url": {{ p.url | relative_url | jsonify }}, "date": {{ p.date | date: "%b %-d, %Y" | jsonify }}, "learned": {{ p.learned | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+}
+</script>

@@ -1,0 +1,11 @@
+# Your accounts. Add another the same way (name, icon, url) if you want more later.
+# Icons available: github, linkedin, instagram, x, mail, code
+- name: GitHub
+  icon: github
+  url: "https://github.com/emre3240421"
+- name: LinkedIn
+  icon: linkedin
+  url: "https://www.linkedin.com/in/emreozkantar"
+- name: Email
+  icon: mail
+  url: "mailto:exo3265@mavs.uta.edu"

@@ -1,0 +1,36 @@
+---
+layout: default
+body_class: post note-page
+---
+{%- assign proj = site.projects | where_exp: "x", "x.key == page.project" | first -%}
+{%- assign sibs = site.notes | where: "project", page.project | sort: "date" -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+{%- for n in sibs -%}{%- if n.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 -%}
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+<article class="article">
+  {% if proj %}<a class="back" href="{{ proj.url | relative_url }}">&larr; {{ proj.title }}: build log</a>{% endif %}
+  <header>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      &middot; {{ minutes }} min read
+      &middot; Note {{ idx | plus: 1 }} of {{ sibs.size }}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  </header>
+  {% if page.learned.size > 0 %}
+  <aside class="learned-box">
+    <h2>In short</h2>
+    <ul>{% for l in page.learned %}<li>{{ l }}</li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <nav class="pager">
+    {% if idx > 0 %}{% assign pv = sibs[prev_i] %}<a class="prev" href="{{ pv.url | relative_url }}"><small>Previous note</small>{{ pv.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < sibs.size %}{% assign nx = sibs[next_i] %}<a class="next" href="{{ nx.url | relative_url }}"><small>Next note</small>{{ nx.title }}</a>{% endif %}
+  </nav>
+</article>
