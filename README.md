@@ -1,4 +1,4 @@
-# emre3240421.github.io
+# emreozkantar.github.io
 
 My personal website and "what I learned today" blog. It is a plain [Jekyll](https://jekyllrb.com/) site, so GitHub Pages builds it by itself on every push. No build step, no Actions needed.
 
