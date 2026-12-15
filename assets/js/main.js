@@ -69,7 +69,7 @@
     var lines = [
       "I build real projects, not just homework.",
       "I write down one thing I learn every day.",
-      "Python, Java, C and a bit of ARM assembly.",
+      "Python, Java, C and ARM assembly.",
       "Try the terminal below. It has games.",
       "Press / to search the whole site.",
       "Mav Up! ⭐"
