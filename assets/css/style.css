@@ -212,9 +212,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
   padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
   transition: transform .2s ease, border-color .2s ease, background .2s ease;
 }
-.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(90deg, var(--blue), var(--orange)); opacity: 0; transition: opacity .2s ease; }
+/* (top color bar on cards removed at Emre's wish, 2026-12-15) */
 .card:hover { transform: translateY(-4px); border-color: rgba(123,175,212,.4); background: var(--panel-2); }
-.card:hover::before { opacity: 1; }
 .card header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card p { margin: 0; color: #c9d7e4; font-size: .95rem; flex: 1; }
