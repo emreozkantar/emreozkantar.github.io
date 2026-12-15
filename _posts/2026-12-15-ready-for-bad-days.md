@@ -27,3 +27,5 @@ The full story is in the [Canvas build log](/projects/canvas-daily-assistant/).
 ## This website
 
 I removed the thin color line on top of the project cards. The cards look calmer without it.
+
+I also fixed one line on my home page. It now says I write Python, Java, C and ARM assembly.
