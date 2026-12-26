@@ -82,7 +82,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .9rem;
   margin: .4rem 0 .5rem; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em;
 }
-.flag { width: .62em; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); transform: translateY(.04em); }
+.flag { width: .62em; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); transform: translateY(.12em); }
 .role { margin: 0; color: var(--muted); font-size: 1.1rem; }
 .role .dot { color: var(--orange); padding: 0 .2rem; }
 .pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
