@@ -52,7 +52,7 @@ a:hover { color: #fff; }
 .nav {
   position: sticky; top: 0; z-index: 5;
   display: flex; align-items: center; justify-content: space-between;
-  max-width: var(--max); margin: 0 auto; padding: 1rem 1.25rem;
+  margin: 0; padding: 1rem max(1.25rem, calc((100% - var(--max)) / 2 + 1.25rem));
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   background: linear-gradient(rgba(0, 27, 51, .85), rgba(0, 27, 51, .55));
 }
