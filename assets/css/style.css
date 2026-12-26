@@ -17,7 +17,17 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; --sb: rgba(123, 175, 212, .35); --sb-hover: rgba(123, 175, 212, .6); scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
+html[data-theme="orange"] { --sb: rgba(255, 154, 77, .4); --sb-hover: rgba(255, 154, 77, .65); }
+html[data-theme="retro"] { --sb: rgba(93, 255, 155, .35); --sb-hover: rgba(93, 255, 155, .6); }
+html[data-theme="light"] { --sb: rgba(0, 56, 101, .28); --sb-hover: rgba(0, 56, 101, .5); }
+/* one thin scrollbar in the theme's colors (Safari and older Chrome use these) */
+* { scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sb); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--sb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -475,7 +485,8 @@ body.modal-open { overflow: hidden; }
 .search-row { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); }
 .search-row input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--text); background: none; border: 0; outline: 0; }
 .search-row input::-webkit-search-cancel-button { display: none; }
-.search-results { list-style: none; margin: 0; padding: .4rem; }
+.search-box { display: flex; flex-direction: column; overflow: hidden; }
+.search-results { list-style: none; margin: 0; padding: .4rem; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .search-results li { display: flex; align-items: center; gap: .8rem; padding: .6rem .7rem; border-radius: 10px; cursor: pointer; }
 .search-results li.on { background: rgba(0,100,177,.35); }
 .search-results li.empty { color: var(--muted); cursor: default; }

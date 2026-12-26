@@ -414,6 +414,7 @@
     }).join("") : '<li class="empty">Nothing found. Try "snake", "grades" or "java".</li>';
     if (shown.length) sInput.setAttribute("aria-activedescendant", "sr-" + sel); else sInput.removeAttribute("aria-activedescendant");
   }
+  function showSel() { var on = sList.querySelector && sList.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" }); }
   function choose(i) {
     var x = shown[i]; if (!x) return;
     if (x.go) return x.go();
@@ -431,8 +432,8 @@
     document.getElementById("open-search").addEventListener("click", openSearch);
     sInput.addEventListener("input", function () { sel = 0; drawResults(); });
     sInput.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); drawResults(); e.preventDefault(); }
-      else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); drawResults(); e.preventDefault(); }
+      if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); drawResults(); showSel(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); drawResults(); showSel(); e.preventDefault(); }
       else if (e.key === "Enter") { choose(sel); e.preventDefault(); }
     });
     sList.addEventListener("click", function (e) { var li = e.target.closest("[data-i]"); if (li) choose(+li.getAttribute("data-i")); });
