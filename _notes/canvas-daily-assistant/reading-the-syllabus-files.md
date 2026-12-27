@@ -4,7 +4,7 @@ title: "Reading the syllabus files"
 date: 2026-12-26 14:45:00 -0600
 round: 35
 tags: [canvas-assistant, syllabus, grades]
-summary: "My assistant now finds and reads each course's syllabus, and uses its grade breakdown when it gives one. 210 tests pass. It has not run on my real Canvas yet."
+summary: "My assistant now finds and reads each course's syllabus, and uses its grade breakdown when it gives one. On Dec 27 I fixed a bug the first real report showed. 212 tests pass."
 learned:
   - "The rules for a grade are often in a file, not in Canvas settings."
   - "If you can't read a number, quote the words instead of guessing."
@@ -29,7 +29,11 @@ It reads PDF, Word (.docx), HTML and plain text. It can't read slides or scanned
 
 ## Where it stands
 
-210 tests pass and the code is on GitHub. It has not run on my real Canvas yet, and I have not tried it on a real syllabus file. The next real report will show if it works.
+210 tests passed and the code went to GitHub. Then the first real report showed a bug: when the Syllabus page had a lot of text, the assistant stopped there, even with no grade breakdown, and never opened the uploaded file.
+
+## Update, Dec 27
+
+Now, if the page has no grade breakdown, it keeps looking: links on the page, Modules, Files and Pages. The report says what it read, or why it couldn't. 212 tests pass and the fix is on GitHub. The next real report will show if it works.
 
 ## What I learned
 
